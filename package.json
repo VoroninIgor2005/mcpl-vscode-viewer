@@ -1,0 +1,65 @@
+{
+  "name": "mcpl-vscode-viewer",
+  "displayName": "MCPL Viewer",
+  "publisher": "igor-voronin",
+  "author": "Igor Voronin",
+  "icon": "images/mcpl-icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Read-only MCPL 3.0 table viewer for Visual Studio Code",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VoroninIgor2005/mcpl-vscode-viewer.git"
+  },
+  "homepage": "https://github.com/VoroninIgor2005/mcpl-vscode-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/VoroninIgor2005/mcpl-vscode-viewer/issues"
+  },
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.70.0",
+    "node": ">=14"
+  },
+  "categories": [
+    "Data Science",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:mcpl.viewer"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "mcpl.viewer",
+        "displayName": "MCPL",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.mcpl"
+          },
+          {
+            "filenamePattern": "*.mcpl.gz"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "vscode:prepublish": "npm run compile",
+    "lint": "eslint '**/*.ts'",
+    "package": "vsce package",
+    "test": "npm run compile && node --test out/test/extension-activation.test.js out/test/mcpl/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "@types/vscode": "^1.70.0",
+    "@typescript-eslint/eslint-plugin": "^7.9.0",
+    "@typescript-eslint/parser": "^7.9.0",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^8.57.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^4.4.3"
+  }
+}
